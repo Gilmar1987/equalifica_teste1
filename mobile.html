@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equalifica - Protótipo Mobile</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #f8f9fa; font-family: Arial, sans-serif; }
+    header { background: #0077b6; color: white; padding: 1rem; text-align: center; }
+    h1 { font-size: 1.8rem; }
+    h2 { font-size: 1.4rem; margin-top: 1rem; }
+    .btn { width: 100%; margin: 0.5rem 0; font-size: 1.1rem; }
+    .hidden { display: none; }
+    footer { background: #0077b6; color: white; text-align: center; padding: 0.8rem; margin-top: 1rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Equalifica</h1>
+    <p>Empregabilidade acessível com IA</p>
+  </header>
+
+  <main class="container my-3">
+
+    <!-- Botão de leitura em voz alta -->
+    <button class="btn btn-primary" onclick="lerTexto()">🔊 Ler esta página</button>
+
+    <!-- Tela inicial -->
+    <section id="tela-inicial" class="text-center">
+      <h2>Bem-vindo</h2>
+      <p>Como deseja acessar?</p>
+      <button class="btn btn-success" onclick="mostrarTela('pcd')">Sou PCD</button>
+      <button class="btn btn-info" onclick="mostrarTela('recrutador')">Sou Recrutador</button>
+    </section>
+
+    <!-- Fluxo PCD -->
+    <section id="tela-pcd" class="hidden">
+      <h2>Perfil PCD</h2>
+      <form>
+        <input type="text" class="form-control mb-2" placeholder="Nome">
+        <input type="text" class="form-control mb-2" placeholder="Habilidades (ex: Frontend, QA)">
+        <select class="form-control mb-2">
+          <option>Leitor de tela</option>
+          <option>Tradução em Libras</option>
+          <option>Comandos de voz</option>
+        </select>
+        <button type="button" class="btn btn-primary" onclick="mostrarVagas()">Salvar Perfil</button>
+      </form>
+
+      <div id="vagas-pcd" class="hidden mt-3">
+        <h3>Vagas compatíveis</h3>
+        <ul class="list-group">
+          <li class="list-group-item">💻 Desenvolvedor Frontend – TechX (Leitor de tela)</li>
+          <li class="list-group-item">🧪 QA Tester – SoftLab (Tradução em Libras)</li>
+        </ul>
+        <button class="btn btn-secondary mt-2" onclick="resetarFluxo()">⬅ Voltar</button>
+      </div>
+
+      <button class="btn btn-secondary mt-2" onclick="resetarFluxo()">⬅ Voltar</button>
+    </section>
+
+    <!-- Fluxo Recrutador -->
+    <section id="tela-recrutador" class="hidden">
+      <h2>Painel Recrutador</h2>
+      <form>
+        <input type="text" class="form-control mb-2" placeholder="Título da vaga">
+        <input type="text" class="form-control mb-2" placeholder="Requisitos">
+        <button type="button" class="btn btn-primary" onclick="mostrarCandidatos()">Publicar Vaga</button>
+      </form>
+
+      <div id="candidatos-sugeridos" class="hidden mt-3">
+        <h3>Candidatos sugeridos</h3>
+        <ul class="list-group">
+          <li class="list-group-item">👩‍💻 Paula Ribeiro – Desenvolvedora cega – IA Score: 92%</li>
+          <li class="list-group-item">🧑‍🔧 Carlos Silva – QA Tester surdo – IA Score: 87%</li>
+        </ul>
+        <button class="btn btn-success mt-2">Agendar Entrevista (Libras)</button>
+        <button class="btn btn-secondary mt-2">Gerar Relatório</button>
+        <button class="btn btn-secondary mt-2" onclick="resetarFluxo()">⬅ Voltar</button>
+      </div>
+
+      <button class="btn btn-secondary mt-2" onclick="resetarFluxo()">⬅ Voltar</button>
+    </section>
+
+  </main>
+
+  <footer>
+    Equalifica – Inclusão como investimento em talentos
+  </footer>
+
+  <!-- VLibras Widget -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+  </script>
+
+  <!-- Scripts -->
+  <script>
+    function mostrarTela(tipo) {
+      document.getElementById('tela-inicial').classList.add('hidden');
+      document.getElementById('tela-pcd').classList.add('hidden');
+      document.getElementById('tela-recrutador').classList.add('hidden');
+      document.getElementById('vagas-pcd').classList.add('hidden');
+      document.getElementById('candidatos-sugeridos').classList.add('hidden');
+
+      if (tipo === 'pcd') document.getElementById('tela-pcd').classList.remove('hidden');
+      if (tipo === 'recrutador') document.getElementById('tela-recrutador').classList.remove('hidden');
+    }
+
+    function mostrarVagas() {
+      document.getElementById('vagas-pcd').classList.remove('hidden');
+    }
+
+    function mostrarCandidatos() {
+      document.getElementById('candidatos-sugeridos').classList.remove('hidden');
+    }
+
+    function resetarFluxo() {
+      document.getElementById('tela-inicial').classList.remove('hidden');
+      document.getElementById('tela-pcd').classList.add('hidden');
+      document.getElementById('tela-recrutador').classList.add('hidden');
+      document.getElementById('vagas-pcd').classList.add('hidden');
+      document.getElementById('candidatos-sugeridos').classList.add('hidden');
+    }
+
+    function lerTexto() {
+      const msg = new SpeechSynthesisUtterance();
+      msg.text = document.body.innerText;
+      msg.lang = "pt-BR";
+      window.speechSynthesis.speak(msg);
+    }
+  </script>
+</body>
+</html>
